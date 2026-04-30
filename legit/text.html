@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>School ID card</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+body {
+background: #1c1c1e;
+font-family: -apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif;
+min-height: 100vh;
+max-width: 430px;
+margin: 0 auto;
+color: white;
+}
+
+.nav-bar {
+display: flex;
+align-items: center;
+justify-content: center;
+padding: 14px 16px 8px;
+position: relative;
+}
+
+.back-btn {
+position: absolute;
+left: 16px;
+color: #0a84ff;
+font-size: 17px;
+display: flex;
+align-items: center;
+gap: 2px;
+cursor: pointer;
+user-select: none;
+}
+
+.back-chevron {
+font-size: 26px;
+line-height: 1;
+font-weight: 200;
+margin-top: -2px;
+}
+
+.nav-title {
+color: white;
+font-size: 17px;
+font-weight: 600;
+letter-spacing: -0.3px;
+}
+
+.timestamp {
+text-align: center;
+color: #8e8e93;
+font-size: 13px;
+padding: 0 0 10px;
+font-variant-numeric: tabular-nums;
+}
+
+.scroll-content {
+overflow-y: auto;
+scrollbar-width: none;
+padding-bottom: 16px;
+}
+.scroll-content::-webkit-scrollbar { display: none; }
+
+/* ─── ID CARD ─── */
+.id-card {
+margin: 0 14px;
+border-radius: 18px;
+overflow: hidden;
+position: relative;
+box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+}
+
+.card-bg {
+position: absolute;
+inset: 0;
+background: linear-gradient(145deg,
+#f5c99a 0%, #eda882 18%, #e0907a 35%,
+#d4788a 55%, #c46e9e 72%, #b368b0 88%, #a060c0 100%
+);
+}
+
+.card-bg::after {
+content: '';
+position: absolute;
+inset: 0;
+background:
+radial-gradient(ellipse 180% 80% at 85% 10%, rgba(255,255,255,0.22) 0%, transparent 55%),
+radial-gradient(ellipse 100% 100% at 10% 90%, rgba(255,220,180,0.18) 0%, transparent 50%);
+}
+
+.card-lines {
+position: absolute;
+inset: 0;
+overflow: hidden;
+}
+
+.card-lines svg { width: 100%; height: 100%; }
+
+.card-inner {
+position: relative;
+z-index: 1;
+padding: 16px 16px 18px;
+display: flex;
+gap: 14px;
+}
+
+.card-left {
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 10px;
+flex-shrink: 0;
+width: 88px;
+}
+
+.photo-wrap {
+width: 108px;
+height: 125px;
+border-radius: 8px;
+overflow: hidden;
+background: #c4a090;
+box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+
+/* ── ZAMIANA: zwykłe img zamiast SVG-ludka ── */
+.photo-wrap img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+display: block;
+}
+
+.flag-wrap {
+width: 52px;
+height: 34px;
+margin-left: -55%;
+overflow: hidden;
+box-shadow: 0 1px 6px rgba(0,0,0,0.35);
+}
+
+
+.eagle-row {
+display: flex;
+align-items: center;
+gap: 5px;
+margin-top: -2px;
+margin-left: -34%;
+}
+
+.eagle-circle {
+width: 26px;
+height: 26px;
+background: rgba(92, 92, 92, 0.88);
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+
+.rep-text {
+font-size: 7.5px;
+color: rgba(30,10,10,0.6);
+line-height: 1.35;
+font-weight: 500;
+}
+
+.card-right {
+flex: 1;
+display: flex;
+flex-direction: column;
+gap: 6px;
+margin-left: 5%;
+}
+
+.field-value {
+font-size: 15.5px;
+font-weight: 700;
+color: #1a0a00;
+line-height: 1.15;
+letter-spacing: -0.2px;
+}
+
+.field-label {
+font-size: 10px;
+color: rgba(0,0,0,0.52);
+font-weight: 400;
+margin-top: 1px;
+}
+
+/* VALID */
+.valid-row {
+display: flex;
+align-items: center;
+gap: 9px;
+padding: 12px 16px 4px;
+}
+
+.valid-circle {
+width: 27px;
+height: 27px;
+border: 2.5px solid #30d158;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+flex-shrink: 0;
+}
+
+.valid-check {
+color: #30d158;
+font-size: 14px;
+font-weight: 700;
+line-height: 1;
+margin-top: -1px;
+}
+
+.valid-text {
+color: #30d158;
+font-size: 17px;
+font-weight: 600;
+}
+
+/* ACTIONS */
+.actions {
+display: flex;
+justify-content: center;
+gap: 20px;
+padding: 10px 16px 14px;
+}
+
+.action-btn {
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 7px;
+cursor: pointer;
+flex: 1;
+max-width: 90px;
+}
+
+.action-circle {
+width: 58px;
+height: 58px;
+background: #2c2c2e;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+transition: background 0.15s;
+}
+
+.action-btn:active .action-circle { background: #3a3a3c; }
+
+.action-circle svg { width: 26px; height: 26px; }
+
+.action-label {
+color: rgba(235,235,245,0.8);
+font-size: 11.5px;
+text-align: center;
+line-height: 1.3;
+}
+
+/* SECTION CARD */
+.section-card {
+margin: 0 14px 12px;
+background: #2c2c2e;
+border-radius: 14px;
+overflow: hidden;
+}
+
+.section-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 14px 16px 13px;
+cursor: pointer;
+user-select: none;
+}
+
+.section-title {
+font-size: 15px;
+font-weight: 600;
+color: white;
+}
+
+.chevron-up { color: #8e8e93; font-size: 16px; font-weight: 300; }
+
+.detail-row {
+padding: 10px 16px 11px;
+border-top: 0.5px solid #3a3a3c;
+}
+
+.detail-label {
+font-size: 11px;
+color: #8e8e93;
+margin-bottom: 3px;
+font-weight: 400;
+}
+
+.detail-value {
+font-size: 15px;
+font-weight: 600;
+color: white;
+line-height: 1.3;
+}
+
+.detail-value.dash { color: #636366; }
+
+/* UPDATE */
+.update-box {
+margin: 0 14px 12px;
+background: #2c2c2e;
+border-radius: 14px;
+padding: 14px 16px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+.update-label { font-size: 12px; color: #8e8e93; margin-bottom: 3px; }
+.update-date { font-size: 17px; font-weight: 600; color: white; }
+
+.update-btn {
+background: #0a84ff;
+color: white;
+border: none;
+border-radius: 10px;
+padding: 9px 20px;
+font-size: 15px;
+font-weight: 600;
+cursor: pointer;
+font-family: inherit;
+transition: opacity 0.15s;
+}
+
+.update-btn:active { opacity: 0.75; }
+
+/* INFO */
+.info-box {
+margin: 0 14px 10px;
+background: rgba(10,132,255,0.13);
+border-radius: 14px;
+padding: 13px 14px;
+display: flex;
+gap: 10px;
+align-items: flex-start;
+}
+
+.info-i {
+color: #0a84ff;
+font-style: italic;
+font-weight: 700;
+width: 20px;
+height: 20px;
+border: 2px solid #0a84ff;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 12px;
+flex-shrink: 0;
+margin-top: 1px;
+}
+
+.info-text {
+font-size: 13px;
+color: #aeaeb2;
+line-height: 1.55;
+}
+
+/* TAB BAR */
+.tab-bar {
+display: flex;
+justify-content: space-around;
+align-items: center;
+padding: 10px 0 20px;
+border-top: 0.5px solid #3a3a3c;
+background: #1c1c1e;
+position: sticky;
+bottom: 0;
+}
+
+.tab {
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 4px;
+cursor: pointer;
+min-width: 60px;
+}
+
+.tab-svg { width: 24px; height: 24px; }
+.tab-label { font-size: 10px; color: #8e8e93; }
+.tab-label.active { color: #0a84ff; }
+</style>
+
+</head>
+<body>
+
+<div class="nav-bar">
+  <div class="back-btn">
+    <span class="back-chevron">‹</span>
+    <span>Back</span>
+  </div>
+  <div class="nav-title">School ID card</div>
+</div>
+
+<div class="timestamp" id="ts"></div>
+
+<div class="scroll-content">
+
+  <!-- ID CARD -->
+
+  <div class="id-card">
+    <div class="card-bg"></div>
+    <div class="card-lines">
+      <svg viewBox="0 0 400 245" preserveAspectRatio="none" fill="none">
+        <path d="M-30 190 C60 140 160 170 280 150 S380 110 430 90" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+        <path d="M-30 160 C80 110 180 145 300 120 S390 80 440 55" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+        <path d="M-30 215 C50 175 170 200 290 175 S395 140 440 120" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+        <path d="M220 -20 C240 60 210 140 230 245" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+        <path d="M270 -20 C290 70 255 150 275 245" stroke="rgba(255,255,255,0.1)" stroke-width="0.8"/>
+        <circle cx="340" cy="35" r="70" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+        <circle cx="340" cy="35" r="45" stroke="rgba(255,255,255,0.09)" stroke-width="0.8"/>
+        <circle cx="340" cy="35" r="20" stroke="rgba(255,255,255,0.1)" stroke-width="0.8"/>
+        <path d="M-20 245 C100 200 240 220 440 190" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+      </svg>
+    </div>
+
+    <div class="card-inner">
+      <div class="card-left">
+
+        <!-- ── ZDJĘCIE: zamień src na swoje zdjęcie ── -->
+        <div class="photo-wrap">
+          <img
+            src="ja.jpg"
+            alt="Zdjęcie ucznia"
+          />
+        </div>
+
+        <!-- flaga Polski -->
+        <div class="flag-wrap">
+          <img
+            src="flaga.gif"
+            alt="Flaga Polski"
+            style="width:100%;height:100%;object-fit:cover;display:block;"
+          />
+        </div>
+
+        <!-- orzeł + podpis -->
+        <div class="eagle-row">
+            <img
+              src="eagle.png"
+              alt="Godło Polski"
+              style="width:36px;height:36px;object-fit:contain;display:block;"
+            />
+          <div class="rep-text">Republic<br>of Poland</div>
+        </div>
+      </div>
+
+      <div class="card-right">
+        <div>
+          <div class="field-value">OLIWIER MATEUSZ</div>
+          <div class="field-label">Imię (imiona)</div>
+        </div>
+        <div>
+          <div class="field-value">STAJNIAK</div>
+          <div class="field-label">Nazwisko</div>
+        </div>
+        <div>
+          <div class="field-value">09.05.2008</div>
+          <div class="field-label">Data urodzenia</div>
+        </div>
+        <div>
+          <div class="field-value">08250901353</div>
+          <div class="field-label">Numer PESEL</div>
+        </div>
+        <div>
+          <div class="field-value">0042</div>
+          <div class="field-label">Numer legitymacji</div>
+        </div>
+        <div>
+          <div class="field-value">30.04.2026</div>
+          <div class="field-label">Data wydania</div>
+        </div>
+        <div>
+          <div class="field-value">30.09.2026</div>
+          <div class="field-label">Termin ważności</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VALID -->
+
+  <div class="valid-row">
+    <div class="valid-circle">
+      <span class="valid-check">✓</span>
+    </div>
+    <span class="valid-text">Valid</span>
+  </div>
+
+  <!-- ACTIONS -->
+
+  <div class="actions">
+    <div class="action-btn">
+      <div class="action-circle">
+        <svg viewBox="0 0 26 26" fill="none">
+          <rect x="3" y="3" width="20" height="20" rx="3" stroke="#0a84ff" stroke-width="1.8"/>
+          <path d="M7 13 L11 17 L19 9" stroke="#0a84ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M3 8 L3 3 L8 3" stroke="#0a84ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M18 3 L23 3 L23 8" stroke="#0a84ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M23 18 L23 23 L18 23" stroke="#0a84ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M8 23 L3 23 L3 18" stroke="#0a84ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="action-label">Confirm<br>your data</div>
+    </div>
+
+    <div class="action-btn">
+      <div class="action-circle">
+        <svg viewBox="0 0 26 26" fill="none">
+          <rect x="3" y="7" width="20" height="13" rx="3" stroke="#0a84ff" stroke-width="1.8"/>
+          <path d="M3 12 L23 12" stroke="#0a84ff" stroke-width="1.4"/>
+          <circle cx="8" cy="22" r="2" fill="#2c2c2e" stroke="#0a84ff" stroke-width="1.6"/>
+          <circle cx="18" cy="22" r="2" fill="#2c2c2e" stroke="#0a84ff" stroke-width="1.6"/>
+          <line x1="10" y1="22" x2="16" y2="22" stroke="#0a84ff" stroke-width="1.4"/>
+          <path d="M3 18 L3 21 Q3 22.5 4.5 22.5 L6 22.5" stroke="#0a84ff" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M23 18 L23 21 Q23 22.5 21.5 22.5 L20 22.5" stroke="#0a84ff" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="9" y1="7" x2="9" y2="12" stroke="#0a84ff" stroke-width="1.3"/>
+          <line x1="17" y1="7" x2="17" y2="12" stroke="#0a84ff" stroke-width="1.3"/>
+        </svg>
+      </div>
+      <div class="action-label">Safe bus</div>
+    </div>
+
+    <div class="action-btn">
+      <div class="action-circle">
+        <svg viewBox="0 0 26 26" fill="none">
+          <line x1="5" y1="8" x2="21" y2="8" stroke="#ff453a" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M10 8 L10 5.5 Q10 5 10.5 5 L15.5 5 Q16 5 16 5.5 L16 8" stroke="#ff453a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7.5 8.5 L8.5 21 Q8.5 21.5 9 21.5 L17 21.5 Q17.5 21.5 17.5 21 L18.5 8.5" stroke="#ff453a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="11" y1="12" x2="11" y2="18" stroke="#ff453a" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="15" y1="12" x2="15" y2="18" stroke="#ff453a" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="action-label">Delete the<br>document</div>
+    </div>
+  </div>
+
+  <!-- OTHER DETAILS -->
+
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-title">Your other details</span>
+      <span class="chevron-up">∧</span>
+    </div>
+    <div class="detail-row">
+      <div class="detail-label">Nazwa szkoły</div>
+      <div class="detail-value">TECHNIKUM TEB EDUKACJA<br>W GLIWICACH</div>
+    </div>
+    <div class="detail-row">
+      <div class="detail-label">Adres szkoły</div>
+      <div class="detail-value">Chorzowska 12, 44-100 Gliwice</div>
+    </div>
+    <div class="detail-row">
+      <div class="detail-label">Telefon kontaktowy do szkoły</div>
+      <div class="detail-value dash">–</div>
+    </div>
+    <div class="detail-row">
+      <div class="detail-label">Dyrektor szkoły</div>
+      <div class="detail-value">MARTA GREC</div>
+    </div>
+  </div>
+
+  <!-- UPDATE -->
+
+  <div class="update-box">
+    <div>
+      <div class="update-label">Latest update</div>
+      <div class="update-date">30.04.2026</div>
+    </div>
+    <button class="update-btn">Update</button>
+  </div>
+
+  <!-- INFO -->
+
+  <div class="info-box">
+    <div class="info-i">i</div>
+    <div class="info-text">
+      Dokument poświadcza uprawnienia do ulgowych przejazdów środkami publicznego transportu zbiorowego kolejowego i autobusowego.
+    </div>
+  </div>
+
+</div>
+
+<!-- TAB BAR -->
+
+<div class="tab-bar">
+  <div class="tab">
+    <svg class="tab-svg" viewBox="0 0 24 24" fill="none">
+      <rect x="4" y="3" width="16" height="18" rx="2.5" fill="#0a84ff"/>
+      <rect x="7" y="7" width="10" height="1.5" rx="0.75" fill="white" opacity="0.8"/>
+      <rect x="7" y="10.5" width="10" height="1.5" rx="0.75" fill="white" opacity="0.8"/>
+      <rect x="7" y="14" width="6" height="1.5" rx="0.75" fill="white" opacity="0.8"/>
+    </svg>
+    <div class="tab-label active">Documents</div>
+  </div>
+  <div class="tab">
+    <svg class="tab-svg" viewBox="0 0 24 24" fill="none">
+      <path d="M12 3 C7 3 3 7 3 12 C3 17 7 21 12 21 C17 21 21 17 21 12 C21 7 17 3 12 3" stroke="#8e8e93" stroke-width="1.8"/>
+      <path d="M9 9 C9 7.3 10.3 6 12 6 C13.7 6 15 7.3 15 9 C15 10.7 13.7 12 12 12 L12 14" stroke="#8e8e93" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="12" cy="17" r="1" fill="#8e8e93"/>
+    </svg>
+    <div class="tab-label">Services</div>
+  </div>
+  <div class="tab">
+    <svg class="tab-svg" viewBox="0 0 24 24" fill="none">
+      <rect x="3" y="3" width="7" height="7" rx="1.2" stroke="#8e8e93" stroke-width="1.8"/>
+      <rect x="14" y="3" width="7" height="7" rx="1.2" stroke="#8e8e93" stroke-width="1.8"/>
+      <rect x="3" y="14" width="7" height="7" rx="1.2" stroke="#8e8e93" stroke-width="1.8"/>
+      <rect x="14" y="14" width="7" height="7" rx="1.2" stroke="#8e8e93" stroke-width="1.8"/>
+      <rect x="5" y="5" width="3" height="3" rx="0.5" fill="#8e8e93"/>
+      <rect x="16" y="5" width="3" height="3" rx="0.5" fill="#8e8e93"/>
+      <rect x="5" y="16" width="3" height="3" rx="0.5" fill="#8e8e93"/>
+    </svg>
+    <div class="tab-label">QR code</div>
+  </div>
+  <div class="tab">
+    <svg class="tab-svg" viewBox="0 0 24 24" fill="none">
+      <circle cx="5" cy="7" r="1.5" fill="#8e8e93"/>
+      <circle cx="12" cy="7" r="1.5" fill="#8e8e93"/>
+      <circle cx="19" cy="7" r="1.5" fill="#8e8e93"/>
+      <circle cx="5" cy="12" r="1.5" fill="#8e8e93"/>
+      <circle cx="12" cy="12" r="1.5" fill="#8e8e93"/>
+      <circle cx="19" cy="12" r="1.5" fill="#8e8e93"/>
+      <circle cx="5" cy="17" r="1.5" fill="#8e8e93"/>
+      <circle cx="12" cy="17" r="1.5" fill="#8e8e93"/>
+      <circle cx="19" cy="17" r="1.5" fill="#8e8e93"/>
+    </svg>
+    <div class="tab-label">More</div>
+  </div>
+</div>
+
+<script>
+  function updateTimestamp() {
+    const now = new Date();
+    const p = n => String(n).padStart(2, '0');
+    document.getElementById('ts').textContent =
+      `Time: ${p(now.getHours())}:${p(now.getMinutes())}:${p(now.getSeconds())} ${p(now.getDate())}.${p(now.getMonth()+1)}.${now.getFullYear()}`;
+  }
+  updateTimestamp();
+  setInterval(updateTimestamp, 1000);
+</script>
+
+</body>
+</html>
